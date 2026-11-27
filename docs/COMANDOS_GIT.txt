@@ -1,0 +1,33 @@
+COMANDOS PARA VERSIONAR Y SUBIR EL PROYECTO A GITHUB
+(ejecutar desde la carpeta Proyecto, en PowerShell o CMD)
+
+1) En GitHub cree un repositorio VACÍO llamado "ReservaTIC-backend" (sin README ni .gitignore).
+   Si usa otro nombre o usuario, cambie la URL del paso "remote add" y la de repositorio.txt.
+
+2) Comandos:
+
+git init
+git add .gitignore pom.xml src/main/resources src/main/java/com/reservatic/ReservaticApplication.java src/main/java/com/reservatic/config
+git commit -m "chore: proyecto Spring Boot, configuracion y datos iniciales"
+git add src/main/java/com/reservatic/model
+git commit -m "feat: entidades Usuario, Ambiente y Reserva con sus enumeraciones"
+git add src/main/java/com/reservatic/repository
+git commit -m "feat: repositorios JPA y consulta de cruces de horario"
+git add src/main/java/com/reservatic/dto src/main/java/com/reservatic/exception
+git commit -m "feat: DTO y manejo centralizado de errores"
+git add src/main/java/com/reservatic/service
+git commit -m "feat: logica de autenticacion, usuarios, ambientes y reservas"
+git add src/main/java/com/reservatic/controller
+git commit -m "feat: servicios REST /api/auth, /api/usuarios, /api/ambientes y /api/reservas"
+git add postman
+git commit -m "test: coleccion de Postman con 34 pruebas"
+git add README.md docs
+git commit -m "docs: README y documentacion de los servicios"
+git branch -M main
+git remote add origin https://github.com/BrandonStivenR/ReservaTIC-backend.git
+git push -u origin main
+
+3) Cambios posteriores:
+git add .
+git commit -m "fix: descripcion del cambio"
+git push
